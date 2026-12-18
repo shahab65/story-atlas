@@ -2,7 +2,7 @@
 
 A small React + TypeScript app (short stories about places in the past, in 8 languages), built for one purpose: to show, on code I can share, the agent workflow I use every day at work. My real pipeline runs on my employer's code and does more; the core loop is the same.
 
-Demo video: [link]
+Demo video: https://youtu.be/ojhkXnDPXmk
 
 ## The loop
 
