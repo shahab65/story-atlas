@@ -14,5 +14,6 @@ export type Lang = keyof typeof LANGUAGES;
 export const DEFAULT_LANG: Lang = 'en';
 
 export function isLang(value: unknown): value is Lang {
-  return typeof value === 'string' && value in LANGUAGES;
+  // Own keys only: `in` also accepts inherited names like "constructor".
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(LANGUAGES, value);
 }
