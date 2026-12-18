@@ -1,0 +1,1 @@
+{"at":"2026-12-18T20:43:55.016Z","ticket":"T-101","cause":"missing-test","lesson":"L-005","why":"tests checked visible text only; QA heard German read with an English voice (<html lang> stuck at en), and English fallbacks / native option names had the same mismatch"}

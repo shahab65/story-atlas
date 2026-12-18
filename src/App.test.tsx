@@ -10,8 +10,14 @@ function heading() {
   return screen.getByRole('heading', { level: 1 });
 }
 
+/** The language assistive tech uses for an element: its nearest `lang`, up to `<html>`. */
+function spokenLang(el: Element) {
+  return el.closest('[lang]')?.getAttribute('lang');
+}
+
 beforeEach(() => {
   localStorage.clear();
+  document.documentElement.lang = 'en'; // as served by index.html
 });
 
 afterEach(() => {
@@ -103,5 +109,66 @@ describe('App · remembers the language (T-101)', () => {
     expect(heading()).toHaveTextContent('Histoires du passé');
     await userEvent.selectOptions(screen.getByRole('combobox'), 'de');
     expect(heading()).toHaveTextContent('Geschichten aus der Vergangenheit');
+  });
+});
+
+describe('App · tells screen readers the language (T-101, QA round 1)', () => {
+  it('marks the page with the saved language after a reload', () => {
+    localStorage.setItem('story-atlas.lang', 'de');
+    render(<App />);
+    expect(document.documentElement.lang).toBe('de');
+    expect(spokenLang(screen.getByText('Der Platz am Mittag'))).toBe('de');
+  });
+
+  it('marks the page with the browser language when nothing is saved', () => {
+    setBrowserLanguages(['fr-FR']);
+    render(<App />);
+    expect(document.documentElement.lang).toBe('fr');
+  });
+
+  it('updates the page language when the reader switches, without a reload', async () => {
+    render(<App />);
+    await userEvent.selectOptions(screen.getByRole('combobox'), 'de');
+    expect(document.documentElement.lang).toBe('de');
+    expect(spokenLang(screen.getByText('Der Platz am Mittag'))).toBe('de');
+
+    await userEvent.selectOptions(screen.getByRole('combobox'), 'ja');
+    expect(document.documentElement.lang).toBe('ja');
+  });
+
+  it('marks untranslated UI text that falls back to English as English', () => {
+    localStorage.setItem('story-atlas.lang', 'ja');
+    render(<App />);
+    expect(document.documentElement.lang).toBe('ja');
+    expect(spokenLang(screen.getByText('Stories from the past'))).toBe('en');
+    expect(spokenLang(screen.getByText('Language'))).toBe('en');
+    for (const note of screen.getAllByRole('note')) {
+      expect(spokenLang(note)).toBe('en');
+    }
+  });
+
+  it('marks the "not translated" note as English when only that string is missing (fr)', () => {
+    localStorage.setItem('story-atlas.lang', 'fr');
+    render(<App />);
+    expect(spokenLang(heading())).toBe('fr');
+    const notes = screen.getAllByRole('note');
+    expect(notes.length).toBeGreaterThan(0);
+    for (const note of notes) {
+      expect(spokenLang(note)).toBe('en');
+    }
+  });
+
+  it('does not mark translated UI text with a different language', () => {
+    localStorage.setItem('story-atlas.lang', 'de');
+    render(<App />);
+    expect(spokenLang(heading())).toBe('de');
+    expect(spokenLang(screen.getByText('Sprache'))).toBe('de');
+  });
+
+  it('marks each language name in the switcher with its own language', () => {
+    render(<App />);
+    for (const option of screen.getAllByRole('option')) {
+      expect(spokenLang(option)).toBe((option as HTMLOptionElement).value);
+    }
   });
 });

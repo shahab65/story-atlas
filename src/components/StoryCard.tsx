@@ -9,6 +9,7 @@ interface Props {
 
 export function StoryCard({ story, lang }: Props) {
   const text = story.text[lang];
+  const missing = t('missing', lang);
   return (
     <article aria-label={`${story.place}, ${story.year}`}>
       <p>
@@ -20,7 +21,9 @@ export function StoryCard({ story, lang }: Props) {
           <p>{text.body}</p>
         </>
       ) : (
-        <p role="note">{t('missing', lang)}</p>
+        <p role="note" lang={missing.lang}>
+          {missing.text}
+        </p>
       )}
     </article>
   );
