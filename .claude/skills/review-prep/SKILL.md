@@ -10,6 +10,8 @@ description:
   developer runs `/review-prep T-123`.
 ---
 
+> **Language: English.** Everything this skill writes (chat, notes, pages, commits) is in English, whatever the prompt language.
+
 # review-prep: a review page instead of a raw diff
 
 A condensed version of the review tool I use at work. Read-only: never commits,

@@ -7,6 +7,8 @@ description:
   autopilot applies it on its next run. Use when the developer runs `/what`.
 ---
 
+> **Language: English.** Everything this skill writes (chat, notes, pages, commits) is in English, whatever the prompt language.
+
 # what: decisions without babysitting
 
 Read-only, except for one thing: it records decisions with

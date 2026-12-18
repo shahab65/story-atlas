@@ -12,6 +12,8 @@ description:
   developer, and parks the ticket in the inbox (`/what`) when it does.
 ---
 
+> **Language: English.** Everything this skill writes (chat, notes, pages, commits) is in English, whatever the prompt language.
+
 # ticket: from ticket to reviewed pull request
 
 A condensed, standalone version of the pipeline I run at work. The real one
