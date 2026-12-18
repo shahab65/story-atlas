@@ -7,7 +7,9 @@ description:
   and the lessons from past bugs, then commits and opens a PR. Never merges.
   Given a QA file from qa/, it switches to rework mode: fixes each comment on the
   same branch and turns every bug QA found into a lesson. Use when the developer
-  runs `/ticket T-123` or `/ticket qa/T-123-round-1.md`.
+  runs `/ticket T-123` or `/ticket qa/T-123-round-1.md`. `/ticket T-123
+  --autopilot` runs unattended: it decides itself whether the plan needs the
+  developer, and parks the ticket in the inbox (`/what`) when it does.
 ---
 
 # ticket: from ticket to reviewed pull request
@@ -29,6 +31,30 @@ CI and hands off to QA. The core loop is the same.
 Keep `.pipeline/notes/<TICKET>.md` up to date: acceptance criteria, approved
 plan, decisions, progress, test evidence (red → green), self-check, PR link,
 QA rounds. A later run, or rework mode, starts by reading it.
+
+## Autopilot mode (`--autopilot`)
+
+Nobody is watching: never wait for terminal input. Everything else in this
+skill still applies. Only *who approves the plan* changes.
+
+At step 2, first read `npm run -s inbox -- decisions <TICKET>`. A decision is
+there → apply it and go on. None → judge whether the plan **needs the
+developer**. It does when any of these is true:
+
+- the ticket leaves a product or UX gap that changes what we build
+- more than one reasonable design, and the choice is visible to readers
+- new tracking, analytics or any personal data, or sending data anywhere new
+- deleting or changing stored user data, permissions, security, payments
+- your confidence in the root cause (bugs) is low
+
+Any of these → park it, and stop work on this ticket:
+`npm run -s inbox -- ask <TICKET> --why "<which rule, one line>" --text
+"<problem in 1-2 lines> · <plan in 2-4 steps> · <numbered questions, each
+with the options and your pick>"`. Write `## Plan (waiting for the
+developer)` in the notes.
+
+None of these → **auto-approve**: write `## Plan (auto-approved <date>)` plus
+one line *why no approval was needed* in the notes, and continue to the end.
 
 ## Procedure (new ticket)
 

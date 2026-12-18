@@ -7,7 +7,8 @@
     "dev": "vite",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lessons": "node .pipeline/bin/lessons.mjs"
+    "lessons": "node .pipeline/bin/lessons.mjs",
+    "inbox": "node .pipeline/bin/inbox.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
